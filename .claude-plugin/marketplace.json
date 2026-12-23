@@ -1,0 +1,15 @@
+{
+  "name": "aqua0",
+  "owner": {
+    "name": "Aqua0"
+  },
+  "description": "Aqua0 agent skills for Claude Code.",
+  "plugins": [
+    {
+      "name": "aqua0",
+      "source": "./",
+      "description": "Build Aqua0 integrations with the TypeScript SDK and review them before release.",
+      "version": "0.1.0"
+    }
+  ]
+}

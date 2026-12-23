@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aqua0",
+  "version": "0.1.0",
+  "description": "Agent skills for Aqua0: build integrations with the Aqua0 TypeScript SDK and review them before release.",
+  "author": { "name": "Aqua0", "url": "https://aqua0.xyz" },
+  "homepage": "https://github.com/Aqua0-fi/agent-skills",
+  "repository": "https://github.com/Aqua0-fi/agent-skills",
+  "license": "MIT",
+  "keywords": ["aqua0", "liquidity", "stablecoin", "sdk", "typescript", "evm", "solana"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Aqua0",
+        "shortDescription": "Build and review integrations with the Aqua0 SDK",
+        "longDescription": "Two skills for developers. One teaches an agent to write code with the Aqua0 TypeScript SDK on EVM chains and Solana. The other reviews the finished code before release. The skills only write and review code. They hold no keys and send no transactions.",
+        "developerName": "Aqua0",
+        "category": "Developer Tools",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://aqua0.xyz",
+        "termsOfServiceURL": "https://aqua0.xyz/terms",
+        "defaultPrompt": [
+          "Build a bot that commits USDC on Base with the Aqua0 SDK.",
+          "Review this Aqua0 integration before we ship it."
+        ],
+        "brandColor": "#7FE5E5",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

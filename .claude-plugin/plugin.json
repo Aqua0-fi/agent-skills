@@ -1,0 +1,20 @@
+{
+  "name": "aqua0",
+  "displayName": "Aqua0",
+  "description": "Agent skills for Aqua0: build integrations with the Aqua0 TypeScript SDK and review them before release.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Aqua0"
+  },
+  "homepage": "https://github.com/Aqua0-fi/agent-skills",
+  "repository": "https://github.com/Aqua0-fi/agent-skills",
+  "keywords": [
+    "aqua0",
+    "liquidity",
+    "stablecoin",
+    "sdk",
+    "evm",
+    "solana"
+  ],
+  "license": "MIT"
+}
