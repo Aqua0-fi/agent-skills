@@ -53,7 +53,7 @@ Paying from Solana, the EVM `wallet` only signs a message. It sends nothing and 
 | `expired` | Your input was never taken. |
 | `started` | Still running. Either you passed `waitForPayout: false`, or its refund is late. |
 
-`execute(swap, { onStatus, waitForPayout, pollIntervalMs, signal })`. `onStatus` receives the swap each time it is read. Its `status` goes `signing`, `locked`, `moving`, `locked_for_you`, then `paid`, `refunded` or `expired`. `result.trade.tradeId` is the id for `swapStatus({ tradeId })`, which returns the same `status` values.
+`execute(swap, { onStatus, waitForPayout, pollIntervalMs, signal })`. `onStatus` reports each step, see [SKILL.md](../SKILL.md). For a cross-chain or waiting swap it also gets `{ kind: "trade", trade }` each time the swap is read. `trade.status` goes `signing`, `locked`, `moving`, `locked_for_you`, then `paid`, `refunded` or `expired`. `result.trade.tradeId` is the id for `swapStatus({ tradeId })`, which returns the same `status` values.
 
 ## Never pay twice
 
@@ -77,6 +77,7 @@ An `instant` swap has no id until it is sent. If your process stops during `exec
 - When a same-chain swap finds too little liquidity you get `NoSwapRouteError`. Only then, and only when a held input is fine, set `allowWaiting: true` to let it wait for liquidity from other chains.
 - A cross-chain swap always holds your input until it is paid or refunded, so `allowWaiting` changes nothing there.
 - `maxPriceImpactBps` works for every swap. A same-chain swap uses 500 when you set none. A cross-chain or waiting swap has no default, and its bridge fee counts.
+- `slippageBps` is at most 5000 on an EVM chain and 500 on Solana.
 - `slippageBps` and `route` are for same-chain swaps. `venue` and `fee` are for cross-chain ones. The wrong one is refused with `InvalidInputError`.
 - The two tokens must be different. Moving a token to itself is refused with `CROSSCHAIN_SAME_TOKEN`.
 - Refunds need no action. `prepareRefund({ prepared: swap })` is for a refund that did not come after its time passed.

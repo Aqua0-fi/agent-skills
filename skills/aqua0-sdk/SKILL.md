@@ -16,7 +16,7 @@ npm install @aqua0/sdk viem          # EVM
 npm install @aqua0/sdk @solana/kit   # Solana
 ```
 
-`viem` and `@solana/kit` are optional peers. Install the ones for the chains you write to. Reads need neither. No API key is needed. This guide needs `@aqua0/sdk` 0.2.0 or later, so update an older install first.
+`viem` and `@solana/kit` are optional peers. Install the ones for the chains you write to. Reads need neither. No API key is needed. This guide needs `@aqua0/sdk` 0.3.0 or later, so update an older install first.
 
 | Import | Holds |
 |---|---|
@@ -68,8 +68,7 @@ Every API answer carries a chain id as a JSON integer, Solana's included. Compar
 | Function | What it does |
 |---|---|
 | `prepareDeposit` | Add liquidity |
-| `prepareCommit` | Put it to work at a price range |
-| `prepareMultiChainCommit` | Commit on several chains with one signature |
+| `prepareCommit` | Put it to work at a price range. With `commitments`, on several chains with one signature |
 | `prepareLinkSolana` | Link a Solana wallet to an EVM account |
 | `prepareWithdraw` | Take it out |
 | `prepareOpenMarket` | Open a market for a pair that has none |
@@ -77,6 +76,19 @@ Every API answer carries a chain id as a JSON integer, Solana's included. Compar
 | `prepareSwap` | Any swap, same-chain or cross-chain |
 | `prepareRefund` | Backup only. Refunds are automatic. |
 | `execute` | Sign, send and wait for the result |
+
+`execute(prepared, { onStatus })` reports every action, one update at a time. Branch on `kind`:
+
+| `kind` | Meaning | Fields |
+|---|---|---|
+| `signing` | The wallet is asked to sign or send | `description`, `chainId` unless one signature covers every chain |
+| `sent` | A transaction is on its way. It comes again with a new `id` when the wallet sped it up | `chainId`, `index`, `id`, `requestId` on Solana |
+| `landed` | That transaction succeeded on chain | The same |
+| `waiting` | The wallet is done and Aqua0 is finishing: opening the market or listing the vault | `description`, `chainId` |
+| `trade` | A cross-chain or waiting swap, as last read | `trade` |
+| `commit` | A commit on several chains, as last read | `commit` |
+
+Save the `id` from `sent`, `prepared.tradeId` or `prepared.approvalId`, so the action can be looked up after a restart. An error thrown inside `onStatus` is dropped and never stops a transaction.
 
 1. Read what you need: markets, pools, positions, commitments or a quote.
 2. Call a `prepare*` function. It calls the API and verifies the answer before it returns. A mismatch throws a `VerificationError`. Nothing is signed or sent.

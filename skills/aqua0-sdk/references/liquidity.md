@@ -29,7 +29,7 @@ const prepared = await aqua0.prepareCommit({
 ## Commit on several chains
 
 ```ts
-const prepared = await aqua0.prepareMultiChainCommit({
+const prepared = await aqua0.prepareCommit({
   solanaOwner, // only to count a linked Solana wallet's deposits, and required to commit on Solana
   commitments: [
     { chainId: 8453, pair, amounts, range, strategies: [{ strategyId }] },
@@ -39,19 +39,20 @@ const prepared = await aqua0.prepareMultiChainCommit({
 const { commit } = await aqua0.execute(prepared); // commit.chains: one { chainId, state, transaction } per chain
 ```
 
-- Use it when liquidity should also fill swaps that pay out on another chain. `prepareCommit` fills on its own chain only.
+- Use it when liquidity should also fill swaps that pay out on another chain. Without `commitments`, it fills on its own chain only. A list of one still takes this path. Never pass `chainId`, `pair`, `amounts`, `range` or `strategies` next to `commitments`.
 - The wallet signs typed data once, sends nothing and pays no network fee.
 - It is one balance on every chain, so give each chain the same amounts, in that chain's own decimals.
 - It needs $10 of each token across the chains named. Chains count together only for the same pair and fee, so pick the same fee on each.
 - At most 8 Solana positions in one commit.
-- `CommitIncompleteError`: the other chains keep the commit. Call `retryMultiChainCommit(approvalId, chainId)` for each chain that is `failed`, until `expiresAt`.
-- `CommitOutcomeUnknownError`: read `multiChainCommitStatus(approvalId)` before preparing another.
+- `CommitIncompleteError`: the other chains keep the commit. Call `retryCommit(approvalId, chainId)` for each chain that is `failed`, until `expiresAt`. It throws `CommitIncompleteError` when that chain fails again, so catch it per chain.
+- `CommitOutcomeUnknownError`: read `commitStatus(approvalId)` before preparing another.
 - A Safe cannot sign it. Use `prepareCommit` on each chain, with `solanaOwner` when it linked a Solana wallet.
 
 Link a Solana wallet once, before the first commit that names it. The Solana wallet signs and pays:
 
 ```ts
-await aqua0.execute(await aqua0.prepareLinkSolana()); // evmOwner: null removes it, safeChainId is for a Safe
+const link = await aqua0.prepareLinkSolana(); // evmOwner: null removes it, safeChainId is for a Safe
+await aqua0.execute(link);
 ```
 
 A linked EVM wallet can commit the Solana wallet's deposits. It can never withdraw them. Ask the user before linking.

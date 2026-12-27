@@ -16,7 +16,7 @@ const mine = await aqua0.commitments("0xYourAddress"); // every EVM chain, or So
 | `markets(chainId?)`, `feeYield(chainId?)` | One chain returns `{ kind, chainId, data }`. No chain returns `{ evm, solana }`. |
 | `tokens(chainId)` | `{ kind, chainId, data }`. `data.tokens` has the same fields on every chain. |
 | `positions(owner, chainId?)`, `commitments(owner, chainId?)` | No chain means every EVM chain for a 0x address, and Solana for a Solana one. |
-| `vaults(chainId?)`, `pools(chainId)`, `strategies(chainId?)` | Every chain, Solana included. `strategies()` with no chain covers the EVM chains only. |
+| `vaults(chainId?)`, `pools(chainId)`, `strategies(chainId?)` | Every chain, Solana included. `strategies()` with no chain covers the EVM chains only. `strategies` and `feeYield` are longer than `markets`, which leaves out 1inch Aqua ranges with too little liquidity to be live. A listed market can still be too thin for a swap, so quote first. |
 | `swapQuote({ srcChainId, dstChainId, tokenIn, tokenOut, amountIn })` | Prices a swap. `kind` is `instant` or `trade`. |
 | `swapStatus({ tradeId })` or `swapStatus({ chainId, transaction })` | One swap |
 | `swapHistory(wallet)`, `crossChainHistory(wallet)` | A wallet's settled swaps, and its cross-chain and waiting ones |
@@ -27,7 +27,7 @@ const mine = await aqua0.commitments("0xYourAddress"); // every EVM chain, or So
 | `solanaPools(pair)`, `launchPrice(chainId, token)`, `lanes()` | Orca and Raydium options, a start price, and which chains a token moves between |
 | `priceChanges(pairs)`, `marketWaitingTrades({ chainId, strategyId }, { lp, limit, cursor })` | 24 hour price change for up to 150 pairs, and the waiting and cross-chain swaps a market paid |
 | `lpMarketHistory(owner, { chainId, strategyId })`, `lpRangeFills(owner, range, { limit, cursor })` | An LP's last 30 days in one market, and the swaps that filled through one range. Take the range from `lpEarnings` |
-| `multiChainCommitStatus(approvalId)` | How a commit on several chains stands on each one |
+| `commitStatus(approvalId)` | How a commit on several chains stands on each one |
 | `solanaBalances(wallet)`, `solanaNetworkCosts(wallet, mint?)`, `solanaLinks({ evm })` or `solanaLinks({ solana })` | Solana only: balances of vault assets, the SOL each action costs, and which accounts are linked |
 | `commitSetupCost(input)`, `marketSetupCost(input)`, `vaultCreationCost({ owner, asset })` | Solana only: the SOL a wallet pays before `prepareCommit`, `prepareOpenMarket` and `prepareCreateVault` |
 | `minTradeSize()`, `swapCapacity({ chainId, tokenIn, tokenOut })` | Limits |

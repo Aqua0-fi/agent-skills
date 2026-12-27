@@ -28,8 +28,8 @@ try {
 | `NoSwapRouteError` | No market fills it now. Read `reasons`, try a smaller amount, or set `allowWaiting: true`. |
 | `PriceMovedError`, or the API code `PRICE_MOVED` | The price passed your limit. Quote again and choose a new limit. |
 | `TradeOutcomeUnknownError` | A cross-chain swap was sent and may be running. Read `swapStatus({ tradeId })`. Never prepare another one before that. |
-| `CommitIncompleteError` | A commit on several chains missed some. `commit.chains` shows each. Retry the `failed` ones with `retryMultiChainCommit`. |
-| `CommitOutcomeUnknownError` | A commit on several chains may be running. Read `multiChainCommitStatus(approvalId)` before preparing another. |
+| `CommitIncompleteError` | A commit on several chains missed some. `commit.chains` shows each. Retry the `failed` ones with `retryCommit`, which throws this again when the chain fails again. |
+| `CommitOutcomeUnknownError` | A commit on several chains may be running. Read `commitStatus(approvalId)` before preparing another. |
 | `NetworkFeeAboveMaxError` | Opening the market costs `amount`. Ask the user, then set `maxNetworkFee`. |
 | `MarketNotOpenedError` | Read `cause`. If `payments` is not empty, prepare again with those `payments`. Never pay again. |
 | `RefundNotAvailableError` | Read `reason`: too early, already settled, or not found. |
