@@ -9,7 +9,7 @@
       "name": "aqua0",
       "source": "./",
       "description": "Build Aqua0 integrations with the TypeScript SDK and review them before release.",
-      "version": "0.3.0"
+      "version": "0.4.0"
     }
   ]
 }

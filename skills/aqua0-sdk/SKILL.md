@@ -16,7 +16,7 @@ npm install @aqua0/sdk viem          # EVM
 npm install @aqua0/sdk @solana/kit   # Solana
 ```
 
-`viem` and `@solana/kit` are optional peers. Install the ones for the chains you write to. Reads need neither. No API key is needed. This guide needs `@aqua0/sdk` 0.3.0 or later, so update an older install first.
+`viem` and `@solana/kit` are optional peers. Install the ones for the chains you write to. Reads need neither. No API key is needed. This guide needs `@aqua0/sdk` 0.4.0 or later, so update an older install first.
 
 | Import | Holds |
 |---|---|
@@ -67,12 +67,12 @@ Every API answer carries a chain id as a JSON integer, Solana's included. Compar
 
 | Function | What it does |
 |---|---|
+| `prepareCreateVault` | Create the asset vault of a token that has none |
 | `prepareDeposit` | Add liquidity |
+| `prepareOpenMarket` | Open a market for a pair that has none |
 | `prepareCommit` | Put it to work at a price range. With `commitments`, on several chains with one signature |
 | `prepareLinkSolana` | Link a Solana wallet to an EVM account |
 | `prepareWithdraw` | Take it out |
-| `prepareOpenMarket` | Open a market for a pair that has none |
-| `prepareCreateVault` | Create the asset vault of a token that has none |
 | `prepareSwap` | Any swap, same-chain or cross-chain |
 | `prepareRefund` | Backup only. Refunds are automatic. |
 | `execute` | Sign, send and wait for the result |

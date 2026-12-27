@@ -24,7 +24,7 @@ const mine = await aqua0.commitments("0xYourAddress"); // every EVM chain, or So
 | `marketLiquidity(ref)`, `volumeHistory(ref)`, `priceHistory({ chainId, token0, token1 })` | Each LP's commitment to a market, its volume and the pair's price over time |
 | `lpRanges({ owner, solanaOwner })`, `lpEarnings(owner, chainId?)`, `lpActivity(owner, { limit, cursor })` | An LP's ranges, swap fees and history. `lpRanges` takes either account or both. |
 | `depositEligibility({ chainId, asset, owner, amount })` | Whether a deposit would be accepted now, and why not |
-| `solanaPools(pair)`, `launchPrice(chainId, token)`, `lanes()` | Orca and Raydium options, a start price, and which chains a token moves between |
+| `marketOptions(pair)`, `launchPrice(chainId, token)`, `lanes()` | Orca and Raydium options, a start price, and which chains a token moves between |
 | `priceChanges(pairs)`, `marketWaitingTrades({ chainId, strategyId }, { lp, limit, cursor })` | 24 hour price change for up to 150 pairs, and the waiting and cross-chain swaps a market paid |
 | `lpMarketHistory(owner, { chainId, strategyId })`, `lpRangeFills(owner, range, { limit, cursor })` | An LP's last 30 days in one market, and the swaps that filled through one range. Take the range from `lpEarnings` |
 | `commitStatus(approvalId)` | How a commit on several chains stands on each one |

@@ -23,7 +23,7 @@ const { market } = await aqua0.execute(open);
 
 ```ts
 const pair: [string, string] = [USDC, MYRC];
-const { options } = await aqua0.solanaPools(pair);
+const { options } = await aqua0.marketOptions(pair);
 const pool = options.find((o) => o.venue === "orca" && o.tickSpacing === 8 && o.usable)!;
 const open = await aqua0.prepareOpenMarket({ chainId: SOLANA_CHAIN_ID, pair, pool, range: { tickLower: -15200, tickUpper: -13200 } });
 const { market } = await aqua0.execute(open);

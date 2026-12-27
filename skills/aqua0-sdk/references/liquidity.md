@@ -39,7 +39,7 @@ const prepared = await aqua0.prepareCommit({
 const { commit } = await aqua0.execute(prepared); // commit.chains: one { chainId, state, transaction } per chain
 ```
 
-- Use it when liquidity should also fill swaps that pay out on another chain. Without `commitments`, it fills on its own chain only. A list of one still takes this path. Never pass `chainId`, `pair`, `amounts`, `range` or `strategies` next to `commitments`.
+- Use it when liquidity should also fill swaps that pay out on another chain. For one chain, call `prepareCommit` without `commitments`: the wallet sends it, pays the fee, and it fills on that chain only. Never pass `chainId`, `pair`, `amounts`, `range` or `strategies` next to `commitments`.
 - The wallet signs typed data once, sends nothing and pays no network fee.
 - It is one balance on every chain, so give each chain the same amounts, in that chain's own decimals.
 - It needs $10 of each token across the chains named. Chains count together only for the same pair and fee, so pick the same fee on each.
