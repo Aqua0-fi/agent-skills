@@ -1,6 +1,6 @@
 ---
 name: aqua0-integration-review
-description: Review finished Aqua0 SDK integration code before release and return a go or no-go verdict. Use when a user asks to review, audit or check code that uses @aqua0/sdk, or before shipping a bot, app or service that deposits, withdraws or sets commitments on Aqua0.
+description: Review finished Aqua0 SDK integration code before release and return a go or no-go verdict. Use when a user asks to review, audit or check code that uses @aqua0/sdk, or before shipping a bot, app or service that deposits, commits, withdraws, swaps, opens a market or creates a vault on Aqua0.
 ---
 
 # Aqua0 integration review
@@ -25,7 +25,7 @@ Any FAIL here is a no-go.
 | B3 | The wallet is the owner | `owner` is left out, or is the address of the client's own wallet. No code signs for one address and prepares for another. |
 | B4 | Amounts are exact | Amounts are `bigint` or decimal strings in the token's smallest unit. No `parseFloat`, `Number(...)`, `toFixed`, `Math.*` or float math on an amount. Decimal to unit conversion uses `parseUnits` or bigint math. |
 | B5 | Errors are handled by `code` | API errors are matched with `isAqua0ApiError(error, "CODE")` or `error.code`, using the codes the SDK names, such as `SUBMIT_REFUSED`. No branch reads `error.message`. Unknown codes are not treated as success. |
-| B6 | No retry on submit | `execute` and the submit methods under `advanced` are not wrapped in a retry loop. After `PartialExecutionError` or `ExecutionError`, the code reads state before it prepares again and never resends landed steps. After `TradeOutcomeUnknownError`, it reads `swapStatus({ tradeId })` before it prepares another swap. |
+| B6 | No retry on submit | `execute` and the submit methods under `advanced` are not wrapped in a retry loop. After `PartialExecutionError` or `ExecutionError`, the code reads state before it prepares again and never resends landed steps. After `TradeOutcomeUnknownError`, it reads `swapStatus({ tradeId })` before it prepares another swap. After `CommitOutcomeUnknownError`, it reads `multiChainCommitStatus(approvalId)`. After `MarketNotOpenedError`, it prepares again with `error.payments` and never pays twice. |
 | B7 | Solana expiry is respected | A Solana `Prepared` value is executed right after it is prepared. It is not stored, queued or shown to a user for a slow confirm. `PreparedExpiredError` leads to a fresh prepare. |
 | B8 | No hardcoded vault addresses | No asset vault address is in code or config. The client's `wallet` or `evmReader` uses your own RPC on every EVM chain it writes to. |
 | B9 | Swap results are read | Code that swaps reads `result.status` after `execute`. `refunded`, `expired` and `started` are never shown or booked as a paid swap. |
@@ -48,7 +48,9 @@ A FAIL here allows a go with notes. Three or more warnings make it a no-go.
 | W8 | One pass at a time | A bot never runs two write passes for the same LP at once. |
 | W9 | Withdrawals stay open | Nothing in the app blocks or hides withdraw when a vault refuses deposits with `VAULT_PAUSED`. Withdrawals are never paused. |
 | W10 | No unsupported flows | A Safe does not start a cross-chain or waiting swap. `allowWaiting: true` is set only where a held input is fine. |
-| W11 | Copy | User facing text says "deposit" and "commit" and does not promise returns. |
+| W11 | Opening a market is deliberate | The code looks for an open market first. The user agrees to `maxNetworkFee` or the Solana setup cost. A new Solana pool's `startSqrtPrice` is compared with the expected price before `execute`. |
+| W12 | A commit on several chains is finished | `CommitIncompleteError` leads to `retryMultiChainCommit` for each `failed` chain. Every chain gets the same amounts, in that chain's own decimals. |
+| W13 | Copy | User facing text says "deposit" and "commit" and does not promise returns. |
 
 ## Verdict
 

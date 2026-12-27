@@ -76,6 +76,7 @@ An `instant` swap has no id until it is sent. If your process stops during `exec
 - `execute` can take from seconds up to the refund time, often an hour, for a cross-chain swap. Pass `waitForPayout: false` to return once it started, then poll `swapStatus({ tradeId })`.
 - When a same-chain swap finds too little liquidity you get `NoSwapRouteError`. Only then, and only when a held input is fine, set `allowWaiting: true` to let it wait for liquidity from other chains.
 - A cross-chain swap always holds your input until it is paid or refunded, so `allowWaiting` changes nothing there.
-- `slippageBps`, `maxPriceImpactBps` and `route` are for same-chain swaps. `venue` and `fee` are for cross-chain ones. The wrong one is refused with `InvalidInputError`.
+- `maxPriceImpactBps` works for every swap. A same-chain swap uses 500 when you set none. A cross-chain or waiting swap has no default, and its bridge fee counts.
+- `slippageBps` and `route` are for same-chain swaps. `venue` and `fee` are for cross-chain ones. The wrong one is refused with `InvalidInputError`.
 - The two tokens must be different. Moving a token to itself is refused with `CROSSCHAIN_SAME_TOKEN`.
 - Refunds need no action. `prepareRefund({ prepared: swap })` is for a refund that did not come after its time passed.

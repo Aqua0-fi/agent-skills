@@ -26,6 +26,36 @@ const prepared = await aqua0.prepareCommit({
 - Each strategy may carry its own `amounts` and `range`.
 - On EVM each token of the pair is a separate transaction. If the second fails, the first stays. See `PartialExecutionError` in [errors.md](errors.md).
 
+## Commit on several chains
+
+```ts
+const prepared = await aqua0.prepareMultiChainCommit({
+  solanaOwner, // only to count a linked Solana wallet's deposits, and required to commit on Solana
+  commitments: [
+    { chainId: 8453, pair, amounts, range, strategies: [{ strategyId }] },
+    { chainId: 42161, pair: pairArbitrum, amounts, range: rangeArbitrum, strategies: [{ strategyId: strategyIdArbitrum }] },
+  ],
+});
+const { commit } = await aqua0.execute(prepared); // commit.chains: one { chainId, state, transaction } per chain
+```
+
+- Use it when liquidity should also fill swaps that pay out on another chain. `prepareCommit` fills on its own chain only.
+- The wallet signs typed data once, sends nothing and pays no network fee.
+- It is one balance on every chain, so give each chain the same amounts, in that chain's own decimals.
+- It needs $10 of each token across the chains named. Chains count together only for the same pair and fee, so pick the same fee on each.
+- At most 8 Solana positions in one commit.
+- `CommitIncompleteError`: the other chains keep the commit. Call `retryMultiChainCommit(approvalId, chainId)` for each chain that is `failed`, until `expiresAt`.
+- `CommitOutcomeUnknownError`: read `multiChainCommitStatus(approvalId)` before preparing another.
+- A Safe cannot sign it. Use `prepareCommit` on each chain, with `solanaOwner` when it linked a Solana wallet.
+
+Link a Solana wallet once, before the first commit that names it. The Solana wallet signs and pays:
+
+```ts
+await aqua0.execute(await aqua0.prepareLinkSolana()); // evmOwner: null removes it, safeChainId is for a Safe
+```
+
+A linked EVM wallet can commit the Solana wallet's deposits. It can never withdraw them. Ask the user before linking.
+
 ## Withdrawals are never paused
 
 Deposits and new commitments can be refused with `VAULT_PAUSED`. Withdrawals have no pause. An LP can always withdraw free principal, on EVM and on Solana.

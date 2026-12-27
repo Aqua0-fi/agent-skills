@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aqua0",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Agent skills for Aqua0: build integrations with the Aqua0 TypeScript SDK and review them before release.",
   "author": { "name": "Aqua0", "url": "https://aqua0.xyz" },
   "homepage": "https://github.com/Aqua0-fi/agent-skills",

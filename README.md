@@ -4,7 +4,7 @@ Skills that teach coding agents to build with the Aqua0 TypeScript SDK, `@aqua0/
 
 | Skill | Mode | What it does |
 |---|---|---|
-| `aqua0-sdk` | Build | Install, chain ids, the prepare and execute flow, wallets, swaps and refunds, amounts, errors, retries and a market maker loop. |
+| `aqua0-sdk` | Build | Install, chain ids, the prepare and execute flow, wallets, liquidity on one or several chains, opening markets, swaps and refunds, amounts, errors, retries and a market maker loop. |
 | `aqua0-integration-review` | Review | A checklist an agent runs on finished integration code, with a go or no-go verdict. |
 
 ## Install
@@ -31,7 +31,7 @@ codex plugin add aqua0@aqua0
 
 ## How it is laid out
 
-`aqua0-sdk` starts with one short page. It points the agent to a topic file only when the task needs it: liquidity, swaps, reads, wallets, Solana or errors.
+`aqua0-sdk` starts with one short page. It points the agent to a topic file only when the task needs it: liquidity, markets, swaps, reads, wallets, Solana or errors.
 
 ## Use
 

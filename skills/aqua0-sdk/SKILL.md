@@ -1,6 +1,6 @@
 ---
 name: aqua0-sdk
-description: Build an Aqua0 integration with the TypeScript SDK (@aqua0/sdk). Use when code reads Aqua0 vaults, markets, positions or commitments, or deposits, commits, withdraws or swaps on Aqua0 on EVM chains or Solana, on one chain or across chains. Covers install, chain ids, the prepare and execute flow, every wallet option, amounts, swaps and refunds, errors, retries and the market maker loop.
+description: Build an Aqua0 integration with the TypeScript SDK (@aqua0/sdk). Use when code reads Aqua0 vaults, markets, positions or commitments, or deposits, commits, withdraws, swaps, opens a market or creates an asset vault on Aqua0 on EVM chains or Solana, on one chain or across chains. Covers install, chain ids, the prepare and execute flow, every wallet option, amounts, swaps and refunds, errors, retries and the market maker loop.
 ---
 
 # Aqua0 SDK
@@ -16,7 +16,7 @@ npm install @aqua0/sdk viem          # EVM
 npm install @aqua0/sdk @solana/kit   # Solana
 ```
 
-`viem` and `@solana/kit` are optional peers. Install the ones for the chains you write to. Reads need neither. No API key is needed.
+`viem` and `@solana/kit` are optional peers. Install the ones for the chains you write to. Reads need neither. No API key is needed. This guide needs `@aqua0/sdk` 0.2.0 or later, so update an older install first.
 
 | Import | Holds |
 |---|---|
@@ -32,6 +32,7 @@ This page is enough to start. Open only the file your task needs.
 | Task | File |
 |---|---|
 | Deposit, commit to a range, withdraw, run a market maker bot | [references/liquidity.md](references/liquidity.md) |
+| Open a new market, create an asset vault | [references/markets.md](references/markets.md) |
 | Swap on one chain or across chains, waiting swaps, refunds | [references/swaps.md](references/swaps.md) |
 | Read markets, positions, quotes or history | [references/reads.md](references/reads.md) |
 | Browser wallets, Privy, Safe, Solana wallets, a separate signing system | [references/wallets.md](references/wallets.md) |
@@ -68,7 +69,11 @@ Every API answer carries a chain id as a JSON integer, Solana's included. Compar
 |---|---|
 | `prepareDeposit` | Add liquidity |
 | `prepareCommit` | Put it to work at a price range |
+| `prepareMultiChainCommit` | Commit on several chains with one signature |
+| `prepareLinkSolana` | Link a Solana wallet to an EVM account |
 | `prepareWithdraw` | Take it out |
+| `prepareOpenMarket` | Open a market for a pair that has none |
+| `prepareCreateVault` | Create the asset vault of a token that has none |
 | `prepareSwap` | Any swap, same-chain or cross-chain |
 | `prepareRefund` | Backup only. Refunds are automatic. |
 | `execute` | Sign, send and wait for the result |
